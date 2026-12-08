@@ -92,7 +92,7 @@ ${ncSelect('severity','Classificação',['Baixa','Moderada','Alta','Crítica'],r
 ${ncField('date','Data de identificação','date',r.date)}
 ${ncField('eventDate','Data da ocorrência','date',r.eventDate)}
 ${ncField('owner','Responsável pelo tratamento','text',r.owner)}
-${ncField('requirements','Norma(s) e requisito(s) relacionado(s)','text',r.requirements)}
+
 ${ncField('description','Descrição do fato ocorrido','textarea',r.description)}
 ${ncField('evidenceDescription','Evidência objetiva / constatação','textarea',r.evidenceDescription)}
 </div><div class="field"><label>Normas relacionadas</label><div class="checkrow">${['ISO 9001','ISO 14001','ISO 45001'].map(n=>`<label><input type="checkbox" name="norms" value="${n}" ${(r.norms||[]).includes(n)?'checked':''}> ${n}</label>`).join('')}</div></div></section>
