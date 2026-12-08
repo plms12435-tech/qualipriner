@@ -78,58 +78,58 @@ let ncEditingId=null,ncDraft=null;
 const fishGroups=['Método','Máquina','Mão de obra','Material','Medida','Meio ambiente'];
 function ncNewRecord(){return {id:'NC-'+String(Date.now()).slice(-7),title:'',origin:'',region:region()==='Regional SP'?'Regional SP':'Regional BA',unit:'',process:'',severity:'Moderada',norms:[],requirements:'',date:new Date().toISOString().slice(0,10),eventDate:'',owner:'',description:'',evidenceDescription:'',analysisOwner:'',causeTool:'5 Porquês',fishbone:{},whys:['','','','',''],immediateCause:'',rootCause:'',contributingFactors:'',causeConclusion:'',actionsList:[],efficacy:'Pendente',efficacyDate:'',efficacyOwner:'',efficacyMethod:'',efficacyCriteria:'',efficacyEvidence:'',efficacyNotes:'',lessons:'',lessonsScope:'',lessonsTraining:'Não',lessonsProcedure:'Não',lessonsRisk:'Não',lessonsOwner:'',lessonsDate:'',attachments:[],history:[],closureNotes:'',closedBy:'',closedAt:'',status:'Registrada'};}
 function openNCWorkflow(id){ncEditingId=id||null;ncDraft=id?JSON.parse(JSON.stringify(db.nc.find(x=>x.id===id))):ncNewRecord();if(!ncDraft)return;ncDraft.fishbone=ncDraft.fishbone||{};ncDraft.whys=ncDraft.whys||['','','','',''];ncDraft.actionsList=ncDraft.actionsList||[];renderNCWorkflow()}
-function renderNCWorkflow(){let r=ncDraft;$('mtitle').textContent=(ncEditingId?'Editar NC — ':'Registrar não conformidade — ')+(r.id||'');$('mbody').innerHTML=\`
-<div class="notice"><b>\${esc(r.id)}</b> · \${esc(r.status||'Registrada')} · \${esc(r.region||'Regional não definida')}<br>Preencha o registro em sequência. Utilize “Salvar alterações” ao final ou durante o preenchimento.</div>
+function renderNCWorkflow(){let r=ncDraft;$('mtitle').textContent=(ncEditingId?'Editar NC — ':'Registrar não conformidade — ')+(r.id||'');$('mbody').innerHTML=`
+<div class="notice"><b>${esc(r.id)}</b> · ${esc(r.status||'Registrada')} · ${esc(r.region||'Regional não definida')}<br>Preencha o registro em sequência. Utilize “Salvar alterações” ao final ou durante o preenchimento.</div>
 <form id="ncFullForm" onsubmit="saveNCWorkflow(event)">
 <section class="nc-section"><div class="nc-section-title"><span>1</span><div><h3>Registre o fato ocorrido</h3><p>Descreva o que aconteceu, onde, quando e qual requisito não foi atendido.</p></div></div>
 <div class="formgrid">
-\${ncField('title','Título / identificação do fato','text',r.title)}
-\${ncSelect('origin','Origem',['Auditoria interna','Auditoria externa','Auditoria de cliente','Inspeção de campo','Reclamação de cliente','Incidente ou acidente','Desvio operacional','Fornecedor','Requisito legal','Indicador','Análise crítica','Outro'],r.origin)}
-\${ncSelect('region','Regional',['Regional BA','Regional SP'],r.region)}
-\${ncField('unit','Contrato / unidade','text',r.unit)}
-\${ncField('process','Processo / setor','text',r.process)}
-\${ncSelect('severity','Classificação',['Baixa','Moderada','Alta','Crítica'],r.severity)}
-\${ncField('date','Data de identificação','date',r.date)}
-\${ncField('eventDate','Data da ocorrência','date',r.eventDate)}
-\${ncField('owner','Responsável pelo tratamento','text',r.owner)}
-\${ncField('requirements','Norma(s) e requisito(s) relacionado(s)','text',r.requirements)}
-\${ncField('description','Descrição do fato ocorrido','textarea',r.description)}
-\${ncField('evidenceDescription','Evidência objetiva / constatação','textarea',r.evidenceDescription)}
-</div><div class="field"><label>Normas relacionadas</label><div class="checkrow">\${['ISO 9001','ISO 14001','ISO 45001'].map(n=>\`<label><input type="checkbox" name="norms" value="\${n}" \${(r.norms||[]).includes(n)?'checked':''}> \${n}</label>\`).join('')}</div></div></section>
+${ncField('title','Título / identificação do fato','text',r.title)}
+${ncSelect('origin','Origem',['Auditoria interna','Auditoria externa','Auditoria de cliente','Inspeção de campo','Reclamação de cliente','Incidente ou acidente','Desvio operacional','Fornecedor','Requisito legal','Indicador','Análise crítica','Outro'],r.origin)}
+${ncSelect('region','Regional',['Regional BA','Regional SP'],r.region)}
+${ncField('unit','Contrato / unidade','text',r.unit)}
+${ncField('process','Processo / setor','text',r.process)}
+${ncSelect('severity','Classificação',['Baixa','Moderada','Alta','Crítica'],r.severity)}
+${ncField('date','Data de identificação','date',r.date)}
+${ncField('eventDate','Data da ocorrência','date',r.eventDate)}
+${ncField('owner','Responsável pelo tratamento','text',r.owner)}
+${ncField('requirements','Norma(s) e requisito(s) relacionado(s)','text',r.requirements)}
+${ncField('description','Descrição do fato ocorrido','textarea',r.description)}
+${ncField('evidenceDescription','Evidência objetiva / constatação','textarea',r.evidenceDescription)}
+</div><div class="field"><label>Normas relacionadas</label><div class="checkrow">${['ISO 9001','ISO 14001','ISO 45001'].map(n=>`<label><input type="checkbox" name="norms" value="${n}" ${(r.norms||[]).includes(n)?'checked':''}> ${n}</label>`).join('')}</div></div></section>
 <section class="nc-section"><div class="nc-section-title"><span>2</span><div><h3>Analise a causa</h3><p>Defina quem conduziu a análise, escolha a ferramenta e registre a investigação diretamente no formulário.</p></div></div>
 <div class="formgrid">
-\${ncField('analysisOwner','Responsável pela análise da causa','text',r.analysisOwner)}
-\${ncSelect('causeTool','Ferramenta de análise',['5 Porquês','Ishikawa (Espinha de Peixe)','5 Porquês + Ishikawa'],r.causeTool)}
+${ncField('analysisOwner','Responsável pela análise da causa','text',r.analysisOwner)}
+${ncSelect('causeTool','Ferramenta de análise',['5 Porquês','Ishikawa (Espinha de Peixe)','5 Porquês + Ishikawa'],r.causeTool)}
 </div>
 <div id="causeToolArea"></div>
 <div class="formgrid" style="margin-top:12px">
-\${ncField('immediateCause','Causa imediata identificada','textarea',r.immediateCause)}
-\${ncField('rootCause','Causa raiz confirmada','textarea',r.rootCause)}
-\${ncField('contributingFactors','Fatores contribuintes','textarea',r.contributingFactors)}
-\${ncField('causeConclusion','Conclusão da análise (com base nas evidências)','textarea',r.causeConclusion)}
+${ncField('immediateCause','Causa imediata identificada','textarea',r.immediateCause)}
+${ncField('rootCause','Causa raiz confirmada','textarea',r.rootCause)}
+${ncField('contributingFactors','Fatores contribuintes','textarea',r.contributingFactors)}
+${ncField('causeConclusion','Conclusão da análise (com base nas evidências)','textarea',r.causeConclusion)}
 </div></section>
 <section class="nc-section"><div class="nc-section-title"><span>3</span><div><h3>Defina as ações</h3><p>Registre correção, ação corretiva e ações de abrangência para evitar recorrência em outros processos ou contratos.</p></div></div>
 <div class="actions-head"><b>Plano de ação</b><button type="button" class="soft" onclick="ncAddAction()">＋ Adicionar ação</button></div><div id="ncActionsArea"></div>
 </section>
 <section class="nc-section"><div class="nc-section-title"><span>4</span><div><h3>Avalie a eficácia</h3><p>Verifique se as ações eliminaram a causa e evitaram a repetição do problema.</p></div></div>
 <div class="formgrid">
-\${ncSelect('efficacy','Resultado da avaliação',['Pendente','Eficaz','Ineficaz'],r.efficacy)}
-\${ncField('efficacyDate','Data da avaliação','date',r.efficacyDate)}
-\${ncField('efficacyOwner','Responsável pela avaliação','text',r.efficacyOwner)}
-\${ncSelect('efficacyMethod','Método de verificação',['Auditoria','Inspeção','Análise de indicador','Entrevista / observação','Análise documental','Outro'],r.efficacyMethod)}
-\${ncField('efficacyCriteria','Critério utilizado para considerar eficaz','textarea',r.efficacyCriteria)}
-\${ncField('efficacyEvidence','Evidências verificadas','textarea',r.efficacyEvidence)}
-\${ncField('efficacyNotes','Conclusão / observações','textarea',r.efficacyNotes)}
+${ncSelect('efficacy','Resultado da avaliação',['Pendente','Eficaz','Ineficaz'],r.efficacy)}
+${ncField('efficacyDate','Data da avaliação','date',r.efficacyDate)}
+${ncField('efficacyOwner','Responsável pela avaliação','text',r.efficacyOwner)}
+${ncSelect('efficacyMethod','Método de verificação',['Auditoria','Inspeção','Análise de indicador','Entrevista / observação','Análise documental','Outro'],r.efficacyMethod)}
+${ncField('efficacyCriteria','Critério utilizado para considerar eficaz','textarea',r.efficacyCriteria)}
+${ncField('efficacyEvidence','Evidências verificadas','textarea',r.efficacyEvidence)}
+${ncField('efficacyNotes','Conclusão / observações','textarea',r.efficacyNotes)}
 </div><div class="notice">Se o resultado for “Ineficaz”, reavalie a causa e revise o plano de ação. Sempre que possível, o avaliador não deve ser o executor da ação.</div></section>
 <section class="nc-section"><div class="nc-section-title"><span>5</span><div><h3>Registre as lições aprendidas</h3><p>Determine o que deve ser compartilhado e se outros processos podem estar sujeitos à mesma situação.</p></div></div>
 <div class="formgrid">
-\${ncField('lessons','Lição aprendida / orientação a disseminar','textarea',r.lessons)}
-\${ncField('lessonsScope','Processos, contratos ou regionais abrangidos','textarea',r.lessonsScope)}
-\${ncSelect('lessonsTraining','Necessita treinamento?',['Não','Sim'],r.lessonsTraining)}
-\${ncSelect('lessonsProcedure','Necessita revisar procedimento?',['Não','Sim'],r.lessonsProcedure)}
-\${ncSelect('lessonsRisk','Necessita atualizar riscos / aspectos?',['Não','Sim'],r.lessonsRisk)}
-\${ncField('lessonsOwner','Responsável pela disseminação','text',r.lessonsOwner)}
-\${ncField('lessonsDate','Data da disseminação','date',r.lessonsDate)}
+${ncField('lessons','Lição aprendida / orientação a disseminar','textarea',r.lessons)}
+${ncField('lessonsScope','Processos, contratos ou regionais abrangidos','textarea',r.lessonsScope)}
+${ncSelect('lessonsTraining','Necessita treinamento?',['Não','Sim'],r.lessonsTraining)}
+${ncSelect('lessonsProcedure','Necessita revisar procedimento?',['Não','Sim'],r.lessonsProcedure)}
+${ncSelect('lessonsRisk','Necessita atualizar riscos / aspectos?',['Não','Sim'],r.lessonsRisk)}
+${ncField('lessonsOwner','Responsável pela disseminação','text',r.lessonsOwner)}
+${ncField('lessonsDate','Data da disseminação','date',r.lessonsDate)}
 </div></section>
 <section class="nc-section"><div class="nc-section-title"><span>6</span><div><h3>Anexe as evidências</h3><p>Relacione fotos, relatórios, checklists, documentos e comprovantes das etapas.</p></div></div>
 <div class="notice">Nesta versão, você pode registrar o nome e a referência/localização do arquivo. O envio de arquivos ao repositório privado será conectado na etapa de integração com o Supabase.</div>
@@ -140,10 +140,10 @@ function renderNCWorkflow(){let r=ncDraft;$('mtitle').textContent=(ncEditingId?'
 <div id="ncHistoryArea"></div></section>
 <section class="nc-section"><div class="nc-section-title"><span>8</span><div><h3>Encerramento</h3><p>Finalize após concluir o tratamento e confirmar a eficácia.</p></div></div>
 <div id="ncClosureArea"></div>
-\${ncField('closureNotes','Observações finais / justificativa de encerramento','textarea',r.closureNotes)}
+${ncField('closureNotes','Observações finais / justificativa de encerramento','textarea',r.closureNotes)}
 </section>
 <div class="actions" style="position:sticky;bottom:-23px;background:#fff;padding:13px 0;border-top:1px solid var(--line);z-index:2"><button type="button" class="outline" onclick="closeModal()">Fechar</button><button type="submit" class="btn">Salvar alterações</button></div>
-</form>\`;
+</form>`;
 renderCauseTool();renderNCActionRows();renderNCAttachments();renderNCHistory();renderNCClosure();$('modal').classList.add('show');wireNCForm()}
 function ncField(name,label,type='text',value=''){let el=type==='textarea'?'<textarea name="'+name+'">'+esc(value)+'</textarea>':'<input name="'+name+'" type="'+type+'" value="'+esc(value)+'">';return '<div class="field '+(type==='textarea'?'span2':'')+'"><label>'+label+'</label>'+el+'</div>'}
 function ncSelect(name,label,options,value){return '<div class="field"><label>'+label+'</label><select name="'+name+'">'+options.map(x=>'<option value="'+esc(x)+'" '+(x===value?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></div>'}
